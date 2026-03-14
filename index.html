@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FireHire Hub Ultra - God Tier OS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Creepster&family=Syncopate:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            /* Night Mode Variables */
+            --fire-red: #ff0000; --fire-orange: #ff5722; --fire-yellow: #ffeb3b;
+            --text-highlight: #ffeb3b; --bg-main: #050505; --glass-bg: rgba(15, 10, 10, 0.7);
+            --text-main: #ffffff; --text-muted: #aaaaaa; --input-bg: rgba(0, 0, 0, 0.7);
+            --input-text: #ffffff; --btn-grad: linear-gradient(135deg, #1a1a1a 0%, #050505 100%);
+            --glow-intensity: 0 0 15px rgba(255, 87, 34, 0.8), 0 0 30px rgba(255, 0, 0, 0.6);
+            --fiery-text-shadow: 0 0 5px #fff, 0 0 15px var(--fire-yellow), 0 0 30px var(--fire-orange);
+            --q-font-color: #ff9800; --q-shadow: 1px 2px 4px rgba(0,0,0,0.9);
+            --radar-grid: rgba(255, 255, 255, 0.2); --radar-text: #fff;
+        }
+
+        body.light-mode {
+            /* Light Mode Variables */
+            --bg-main: #f4f1f1; --glass-bg: rgba(255, 255, 255, 0.85);
+            --text-main: #111111; --text-muted: #555555; --text-highlight: #8b0000;
+            --input-bg: rgba(255, 255, 255, 0.9); --input-text: #000000;
+            --btn-grad: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+            --glow-intensity: 0 0 10px rgba(255, 87, 34, 0.3);
+            --fiery-text-shadow: 0 0 2px #000, 0 0 10px rgba(213,0,0,0.5);
+            --q-font-color: #5c0000; --q-shadow: none;
+            --radar-grid: rgba(0, 0, 0, 0.2); --radar-text: #000;
+        }
+
+        body {
+            background-color: var(--bg-main); color: var(--text-main); font-family: 'Roboto', sans-serif;
+            margin: 0; padding: 20px; overflow-x: hidden; transition: 0.5s ease;
+            position: relative; z-index: 1; min-height: 100vh;
+        }
+
+        /* 🔥 Fireplace Animated Background 🔥 */
+        .fireplace-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background: linear-gradient(to top, rgba(50, 0, 0, 0.8) 0%, var(--bg-main) 60%); transition: 0.5s ease; }
+        .fire-sparks { position: fixed; bottom: 0; left: 0; width: 100%; height: 100%; z-index: -1; background-image: radial-gradient(circle, rgba(255, 150, 0, 0.8) 2px, transparent 3px); background-size: 100px 100px; animation: sparksRise 8s linear infinite; opacity: 0.4; pointer-events: none; }
+        body.light-mode .fireplace-bg { background: linear-gradient(to top, rgba(200, 50, 0, 0.2) 0%, var(--bg-main) 40%); }
+        @keyframes sparksRise { 0% { transform: translateY(0) scale(1); opacity: 0; } 50% { opacity: 0.6; } 100% { transform: translateY(-100vh) scale(0.5); opacity: 0; } }
+
+        /* 💀 Nightmare Mode & Terrifying Jump Scare 💀 */
+        body.nightmare { background-color: #000; animation: pulse-blood 2s infinite; }
+        body.nightmare .fireplace-bg { background: linear-gradient(to top, #300 0%, #000 70%); }
+        @keyframes pulse-blood { 0% { box-shadow: inset 0 0 50px #000; } 50% { box-shadow: inset 0 0 150px #500; } 100% { box-shadow: inset 0 0 50px #000; } }
+
+        #jumpscare { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 99999; display: flex; justify-content: center; align-items: center; pointer-events: none; background: rgba(150, 0, 0, 0); opacity: 0; visibility: hidden; }
+        #jumpscare.active { visibility: visible; animation: scareBg 1.2s ease-out forwards; }
+        .scare-skull { font-size: 250px; color: #ff0000; text-shadow: 0 0 20px #ff0000, 0 0 50px #800; transform: scale(0.1); opacity: 0; }
+        #jumpscare.active .scare-skull { animation: skullZoom 1s cubic-bezier(0.1, 0.9, 0.2, 1) forwards; }
+        @keyframes scareBg { 0% { opacity: 0; background: rgba(255, 0, 0, 0.8); } 15% { opacity: 1; background: rgba(100, 0, 0, 0.6); } 100% { opacity: 0; background: rgba(0, 0, 0, 0); } }
+        @keyframes skullZoom { 0% { transform: scale(0.5) translateY(100px); opacity: 0; } 10% { transform: scale(2.5) translateY(0); opacity: 1; } 15% { transform: scale(2.2) rotate(-8deg); opacity: 1; } 25% { transform: scale(2.4) rotate(8deg); opacity: 1; } 100% { transform: scale(5) translateY(-50px); opacity: 0; } }
+
+        /* 🌟 GOD MODE 🌟 */
+        body.god-mode { background-color: #fffbe0; animation: none; color: #333; --text-main: #333; --glass-bg: rgba(255,255,255,0.9); --input-bg: #fff; --input-text: #000; --text-highlight: #d4af37; }
+        body.god-mode .fireplace-bg { background: linear-gradient(to top, rgba(212, 175, 55, 0.5) 0%, transparent 100%); }
+        body.god-mode .glass-card { border-color: #d4af37; box-shadow: 0 0 40px rgba(212, 175, 55, 0.5); }
+        body.god-mode .fiery-logo-text { background: linear-gradient(90deg, #d4af37, #b8860b); -webkit-background-clip: text; text-shadow: 0 0 20px rgba(212, 175, 55, 0.8); }
+        body.god-mode .btn-ultra { background: linear-gradient(135deg, #d4af37, #fff); color: #000; border-color: #b8860b; }
+
+        /* General Layout */
+        .container { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 3fr 1fr; gap: 20px; position: relative; }
+        .glass-card { background: var(--glass-bg); backdrop-filter: blur(15px); border: 1px solid rgba(255, 87, 34, 0.3); border-radius: 20px; padding: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.3), inset 0 0 20px rgba(255, 87, 34, 0.05); transition: 0.5s ease; }
+        .glass-card:hover { border-color: var(--fire-orange); box-shadow: 0 15px 35px rgba(0,0,0,0.4), inset var(--glow-intensity); }
+
+        /* Typography & Header */
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .fiery-logo-text { font-family: 'Syncopate', sans-serif; font-size: 40px; font-weight: 700; color: #fff; text-shadow: var(--fiery-text-shadow); letter-spacing: 3px; transition: 0.5s; }
+        .theme-toggle { background: var(--btn-grad); border: 1px solid var(--text-muted); color: var(--text-main); padding: 10px 20px; border-radius: 30px; cursor: pointer; font-family: 'Oswald'; font-size: 16px; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .theme-toggle:hover { border-color: var(--fire-orange); box-shadow: 0 0 15px rgba(255, 87, 34, 0.3); }
+        .streak-badge { background: linear-gradient(90deg, #ff0000, #ff5722); color: #fff; font-family: 'Oswald'; padding: 5px 15px; border-radius: 20px; font-size: 14px; font-weight: bold; display: inline-flex; align-items: center; gap: 5px; }
+
+        /* Buttons & Inputs */
+        .btn-ultra { position: relative; background: var(--btn-grad); color: var(--fire-orange); border: 1px solid rgba(255, 87, 34, 0.4); border-radius: 10px; padding: 15px 10px; font-family: 'Oswald', sans-serif; font-weight: bold; font-size: 15px; text-transform: uppercase; cursor: pointer; overflow: hidden; transition: 0.4s; z-index: 1; text-align: center; }
+        .btn-ultra::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255, 87, 34, 0.1) 0%, transparent 60%); transform: scale(0); transition: 0.5s; z-index: -1; }
+        .btn-ultra:hover { color: var(--text-highlight); border-color: var(--fire-orange); box-shadow: inset 0 0 15px rgba(255, 87, 34, 0.2); transform: translateY(-3px); }
+        .btn-ultra:hover::before { transform: scale(1); }
+        .doom-toggle { background: #110000; border: 2px solid #ff0000; color: #ff0000; font-family: 'Creepster', cursive; font-size: 20px; padding: 10px 20px; border-radius: 8px; cursor: pointer; box-shadow: 0 0 20px rgba(255,0,0,0.6); transition: 0.3s; text-shadow: 0 0 10px #f00; }
+        .doom-toggle:hover { transform: scale(1.05); background: #f00; color: #000; box-shadow: 0 0 40px #f00; text-shadow: none; }
+
+        .input-group { flex: 1; display: flex; flex-direction: column; min-width: 200px; }
+        .input-group label { color: var(--text-highlight); font-family: 'Oswald', sans-serif; font-size: 14px; margin-bottom: 5px; letter-spacing: 1px; font-weight: bold;}
+        .glowy-input { background: var(--input-bg); border: 1px solid #555; font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 700; color: var(--input-text); padding: 12px; border-radius: 8px; outline: none; transition: 0.5s; }
+        .glowy-input:focus { border-color: var(--fire-orange); box-shadow: var(--glow-intensity); }
+        select.glowy-input option { background: var(--bg-main); color: var(--input-text); font-family: 'Oswald'; }
+
+        /* 🎚️ EQ Sliders Design */
+        .eq-panel { display: flex; gap: 15px; margin-top: 15px; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 10px; border: 1px dashed #555; flex-wrap: wrap;}
+        .slider-group { flex: 1; min-width: 150px; display: flex; flex-direction: column; }
+        .slider-group label { display: flex; justify-content: space-between; font-family: 'Oswald'; font-size: 13px; color: var(--text-muted); margin-bottom: 5px; }
+        .slider-group span { color: var(--text-highlight); font-weight: bold; }
+        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 18px; width: 18px; border-radius: 50%; background: var(--fire-yellow); cursor: pointer; margin-top: -6px; box-shadow: 0 0 10px var(--fire-orange); }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #444; border-radius: 3px; border: 1px solid #222; }
+        input[type=range]:focus { outline: none; }
+
+        /* Display & Prompter */
+        .question-display { min-height: 160px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 32px; font-family: 'Oswald'; padding: 40px; line-height: 1.4; border: 1px solid rgba(255, 87, 34, 0.2); border-radius: 15px; background: var(--input-bg); box-shadow: inset 0 0 30px rgba(0,0,0,0.4); color: var(--q-font-color); text-shadow: var(--q-shadow); transition: 0.5s;}
+        body.nightmare .question-display { font-family: 'Creepster'; color: #ff0000; font-size: 45px; text-shadow: 0 0 20px #f00, 0 0 40px #800; }
+        .prompter-box { display: none; background: rgba(255, 0, 0, 0.1); border: 1px dashed #ff0000; border-radius: 8px; padding: 10px; margin-bottom: 20px; text-align: center; color: #ffeb3b; font-family: 'Oswald'; font-size: 18px; animation: pulse-border 1.5s infinite; }
+        @keyframes pulse-border { 0% { box-shadow: 0 0 5px #f00; } 50% { box-shadow: 0 0 15px #f00; } 100% { box-shadow: 0 0 5px #f00; } }
+
+        /* Scoring & Radar */
+        .score-circle { width: 90px; height: 90px; border-radius: 50%; border: 4px solid var(--text-highlight); display: flex; align-items: center; justify-content: center; font-size: 32px; font-family: 'Syncopate'; color: var(--text-highlight); margin: 0 auto 10px; box-shadow: 0 0 25px rgba(255, 87, 34, 0.4), inset 0 0 20px rgba(255, 87, 34, 0.3); text-shadow: var(--fiery-text-shadow); }
+        .radar-container { width: 100%; height: 200px; margin-top: 15px; }
+
+        /* Table */
+        table { width: 100%; border-spacing: 0; margin-top: 20px; border-radius: 10px; overflow: hidden; background: var(--input-bg); }
+        th { background: rgba(255, 87, 34, 0.2); color: var(--text-highlight); padding: 15px; font-family: 'Oswald'; text-align: left; font-size: 16px;}
+        td { padding: 15px; border-bottom: 1px solid rgba(128,128,128,0.2); font-family: 'Roboto'; font-size: 15px; color: var(--text-main); }
+        .td-score { font-family: 'Oswald'; font-size: 18px; color: var(--text-highlight); font-weight: bold; }
+
+        /* 🔥 MODALS 🔥 */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 1000; justify-content: center; align-items: center; opacity: 0; transition: 0.3s; }
+        .modal-overlay.show { display: flex; opacity: 1; }
+        .modal-content { background: var(--glass-bg); border: 1px solid var(--fire-orange); border-radius: 20px; padding: 30px; width: 90%; max-width: 600px; box-shadow: 0 15px 50px rgba(0,0,0,0.8), inset var(--glow-intensity); position: relative; color: var(--text-main); max-height: 90vh; overflow-y: auto; }
+        .close-modal { position: absolute; top: 15px; right: 20px; color: var(--fire-red); font-size: 24px; cursor: pointer; font-family: 'Oswald'; font-weight: bold; }
+        .close-modal:hover { color: #fff; transform: scale(1.2); }
+        .modal-title { font-family: 'Syncopate'; font-size: 22px; color: var(--text-highlight); text-shadow: var(--fiery-text-shadow); margin-top: 0; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;}
+        
+        /* Culture Vault Badges */
+        .culture-badge { display: inline-block; background: var(--input-bg); padding: 5px 10px; border-radius: 5px; font-family: 'Oswald'; margin: 5px; border: 1px solid #555; }
+        .culture-badge strong { color: var(--fire-yellow); }
+
+        @keyframes shake { 0% { transform: translate(1px, 1px) rotate(0deg); } 20% { transform: translate(-3px, 0px) rotate(1deg); } 100% { transform: translate(1px, -1px) rotate(0deg); } }
+        .shake-effect { animation: shake 0.4s infinite; }
+        @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div id="jumpscare"><div class="scare-skull">☠️</div></div>
+    <div class="fireplace-bg"></div><div class="fire-sparks"></div>
+
+    <div class="header" style="max-width: 1250px; margin: 0 auto 30px;">
+        <div>
+            <div class="fiery-logo-text" id="logo">FIREHIRE HUB ULTRA</div>
+            <p style="color: var(--text-muted); font-family: 'Oswald'; letter-spacing: 4px; margin-top: 5px;">GOD-TIER RECRUITMENT OS</p>
+        </div>
+        <div style="display: flex; gap: 15px; align-items: center;">
+            <div class="streak-badge" id="streak-display">🔥 STREAK: 0</div>
+            <button class="theme-toggle" onclick="toggleTheme()">🌗 MODE</button>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="main-content" id="main-report-card">
+            <div class="glass-card">
+                
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 15px; flex-wrap: wrap; gap: 15px;">
+                    <div style="flex: 2; display: flex; gap: 15px; flex-wrap: wrap;">
+                        <div class="input-group">
+                            <label>INTERVIEWER</label>
+                            <select id="interviewer-name" class="glowy-input" onchange="handleInterviewerChange()">
+                                </select>
+                        </div>
+                        <div class="input-group">
+                            <label>CANDIDATE FULL NAME</label>
+                            <input type="text" id="cand-name" class="glowy-input" placeholder="Enter Name...">
+                        </div>
+                    </div>
+                    <div id="doom-wrapper">
+                        <button class="doom-toggle" id="doom-btn" onclick="toggleNightmare()">☠️ NIGHTMARE MODE</button>
+                    </div>
+                </div>
+
+                <div class="eq-panel">
+                    <div class="slider-group">
+                        <label>CONFIDENCE <span><span id="v-conf">50</span>%</span></label>
+                        <input type="range" id="eq-conf" min="0" max="100" value="50" oninput="document.getElementById('v-conf').innerText=this.value">
+                    </div>
+                    <div class="slider-group">
+                        <label>EMPATHY <span><span id="v-emp">50</span>%</span></label>
+                        <input type="range" id="eq-emp" min="0" max="100" value="50" oninput="document.getElementById('v-emp').innerText=this.value">
+                    </div>
+                    <div class="slider-group">
+                        <label>PROFESSIONALISM <span><span id="v-prof">50</span>%</span></label>
+                        <input type="range" id="eq-prof" min="0" max="100" value="50" oninput="document.getElementById('v-prof').innerText=this.value">
+                    </div>
+                </div>
+
+                <div id="cat-buttons-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 25px 0;">
+                    <button class="btn-ultra cat-trigger" onclick="loadQ('icebreaker')">Ice Breaker</button>
+                    <button class="btn-ultra cat-trigger" onclick="loadQ('english')">English Pro</button>
+                    <button class="btn-ultra cat-trigger" onclick="loadQ('logic')">Logic & Stress</button>
+                    <button class="btn-ultra cat-trigger" onclick="loadQ('mock')">Mock Scenario</button>
+                </div>
+
+                <div style="position: relative; margin-bottom: 15px;">
+                    <div class="question-display" id="current-question">SELECT A CATEGORY TO INITIATE...</div>
+                    <div id="timer" style="position: absolute; bottom: 15px; right: 25px; font-family: 'Syncopate'; color: var(--text-highlight); font-size: 24px; font-weight: bold;">00:00</div>
+                </div>
+
+                <div id="rebuttal-prompter" class="prompter-box">
+                    😈 PROMPTER: <span id="prompter-text" style="color: #fff;">Waiting for Mock Scenario...</span>
+                </div>
+
+                <div id="input-eval-row" style="display: flex; gap: 15px; margin-bottom: 30px; align-items: center; flex-wrap: wrap;">
+                    <div class="input-group" style="flex: 0.5;">
+                        <label>SCORE</label>
+                        <select id="q-score" class="glowy-input" style="text-align: center;">
+                            <option value="5">5 / 5</option><option value="4">4 / 5</option><option value="3">3 / 5</option><option value="2">2 / 5</option><option value="1">1 / 5</option>
+                        </select>
+                    </div>
+                    <div class="input-group" style="flex: 2;">
+                        <label>OBSERVATIONS</label>
+                        <textarea id="q-notes" class="glowy-input" placeholder="Notes..." style="height: 52px; resize: none; font-family: 'Roboto'; font-weight: normal; font-size: 16px;"></textarea>
+                    </div>
+                    <button class="btn-ultra" style="height: 52px; align-self: flex-end;" onclick="saveEntry()">➕ SAVE ENTRY</button>
+                </div>
+
+                <table>
+                    <thead><tr><th>CAT</th><th>QUESTION / TOPIC</th><th>SCORE</th><th>NOTES</th></tr></thead>
+                    <tbody id="log-body"></tbody>
+                </table>
+                
+                <div id="action-buttons-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 30px;">
+                    <button class="btn-ultra" style="border-color:#00bcd4; color:#00bcd4;" onclick="window.location.href='report.html'">📄 TO THE REPORT</button>
+                    <button class="btn-ultra" style="border-color:#2196f3; color:#2196f3;" onclick="copyFullReport()">📋 COPY TXT</button>
+                    <button class="btn-ultra" style="border-color:#d4af37; color:#d4af37;" onclick="activateGodMode()">🌟 VIP</button>
+                    <button class="btn-ultra" style="border-color:#ff9800; color:#ff9800;" onclick="sendToPurgatory()">⏳ HOLD</button>
+                    <button class="btn-ultra" style="border-color:#f44336; color:#f44336;" onclick="resetSystem()">🔥 NEW</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="side-panel">
+            <div class="glass-card" style="text-align: center; margin-bottom: 20px; padding: 20px;">
+                <div class="score-circle" id="final-avg">0.0</div>
+                <div style="font-family: 'Oswald'; color: var(--text-muted); letter-spacing: 2px;">SESSION SCORE</div>
+                <div class="radar-container"><canvas id="skillRadar"></canvas></div>
+            </div>
+
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 15px;">
+                <h3 style="font-family: 'Oswald'; color: var(--text-highlight); margin-top: 0; text-align: center; letter-spacing: 1px;">COMMAND CENTER</h3>
+                <button class="btn-ultra" style="font-size: 14px; padding: 15px;" onclick="openModal('modal-vault')">💼 OFFER VAULT</button>
+                <button class="btn-ultra" style="font-size: 14px; padding: 15px; border-color: #4caf50; color: #4caf50;" onclick="openModal('modal-culture')">🌍 CULTURAL VAULT</button>
+                <button class="btn-ultra" style="font-size: 14px; padding: 15px; border-color: #ff9800; color: #ff9800;" onclick="openModal('modal-purgatory')">⏳ PURGATORY VAULT</button>
+                <button class="btn-ultra" style="font-size: 14px; padding: 15px; border-color: #03a9f4; color: #03a9f4;" onclick="openModal('modal-feeder')">🧠 SYSTEM FEEDER</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-culture" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-culture')">✕</span>
+            <h2 class="modal-title" style="color:#4caf50; text-shadow:0 0 10px #4caf50;">🌍 CULTURAL AFFINITY VAULT</h2>
+            <p style="font-family:'Roboto'; font-size:14px; color:var(--text-muted);">Quick references to test candidate's regional comprehension.</p>
+            
+            <select id="culture-region" class="glowy-input" style="width: 100%; margin-bottom: 15px;" onchange="renderCulture()">
+                <option value="UK">🇬🇧 UK Slang & Culture</option>
+                <option value="US">🇺🇸 US Slang & Culture</option>
+                <option value="AUS">🇦🇺 AUS Slang & Culture</option>
+            </select>
+            
+            <div id="culture-display" style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 10px; border: 1px solid #4caf50; min-height: 120px; max-height: 200px; overflow-y: auto;">
+                </div>
+
+            <hr style="border: 0; border-top: 1px solid rgba(128,128,128,0.2); margin: 15px 0;">
+            <p style="font-family:'Oswald'; font-size:14px; color:var(--text-highlight); margin:0 0 10px 0;">INJECT NEW SLANG INTO <span id="lbl-cult-region">UK</span> VAULT:</p>
+            <div style="display:flex; gap:10px;">
+                <input type="text" id="new-cult-term" class="glowy-input" placeholder="Slang Term..." style="flex:1; font-size: 14px;">
+                <input type="text" id="new-cult-mean" class="glowy-input" placeholder="Meaning..." style="flex:2; font-size: 14px;">
+            </div>
+            <button class="btn-ultra" style="width: 100%; font-size: 14px; padding: 10px; margin-top: 10px; border-color:#4caf50; color:#4caf50;" onclick="addCultureTerm()">💾 INJECT SLANG</button>
+        </div>
+    </div>
+
+    <div id="modal-vault" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-vault')">✕</span>
+            <h2 class="modal-title">💼 OFFER VAULT</h2>
+            <div id="offer-list" style="max-height: 200px; overflow-y: auto; margin-bottom: 15px; padding-right: 5px;"></div>
+            <hr style="border: 0; border-top: 1px solid rgba(128,128,128,0.2); margin: 15px 0;">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <input type="text" id="off-name" class="glowy-input" placeholder="Offer Title..." style="font-size: 14px; padding: 10px;">
+                <textarea id="off-body" class="glowy-input" placeholder="Details..." style="font-size: 14px; height: 80px; padding: 10px; resize:none;"></textarea>
+                <button class="btn-ultra" style="font-size: 14px; padding: 12px;" onclick="addOffer()">➕ ADD TO VAULT</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-purgatory" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-purgatory')">✕</span>
+            <h2 class="modal-title" style="color: #ff9800; text-shadow: 0 0 10px #ff9800;">⏳ PURGATORY VAULT</h2>
+            <div id="purgatory-list" style="max-height: 300px; overflow-y: auto; padding-right: 5px;"></div>
+        </div>
+    </div>
+
+    <div id="modal-feeder" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-feeder')">✕</span>
+            <h2 class="modal-title" style="color:#03a9f4;">🧠 DUAL SYSTEM FEEDER</h2>
+            <div style="display:flex; flex-direction:column; gap:15px; margin-top:20px;">
+                <select id="feed-system" class="glowy-input" style="font-size:16px;">
+                    <option value="normal">🟢 STABILIZED SYSTEM</option>
+                    <option value="nightmare" style="color:#ff0000; font-weight:bold;">☠️ NIGHTMARE SYSTEM</option>
+                </select>
+                <select id="feed-cat" class="glowy-input" style="font-size:16px;">
+                    <option value="icebreaker">🧊 Ice Breaker</option>
+                    <option value="english">🗣️ English Pro</option>
+                    <option value="logic">🧩 Logic & Stress</option>
+                    <option value="mock">🎧 Mock Scenario</option>
+                </select>
+                <textarea id="feed-q" class="glowy-input" placeholder="Type payload..." style="font-size: 16px; height: 100px; resize:none;"></textarea>
+                <button class="btn-ultra" style="border-color:#03a9f4; color:#03a9f4; padding:15px;" onclick="feedQuestion()">💾 EXECUTE INJECTION</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-offer-detail" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-offer-detail')">✕</span>
+            <h2 class="modal-title" id="det-title" style="color: #2196f3; text-shadow: 0 0 10px #2196f3; text-transform: uppercase;">OFFER TITLE</h2>
+            
+            <div id="det-body" style="background: rgba(0,0,0,0.6); padding: 20px; border-radius: 10px; border: 1px solid #2196f3; font-family: 'Roboto', sans-serif; font-size: 16px; color: #fff; white-space: pre-wrap; line-height: 1.6; max-height: 400px; overflow-y: auto; margin-top: 15px; box-shadow: inset 0 0 15px rgba(0,0,0,0.8);">
+                Offer details will appear here...
+            </div>
+            
+            <button class="btn-ultra" style="width: 100%; margin-top: 20px; border-color: #2196f3; color: #2196f3;" onclick="closeModal('modal-offer-detail')">🔙 CLOSE WINDOW</button>
+        </div>
+    </div>
+
+    <script>
+        // 🔒 Secured Interviewer Management
+        let interviewers = JSON.parse(localStorage.getItem('fh_interviewers_v3')) || ["Amir Issa"];
+        
+        function renderInterviewers() {
+            const select = document.getElementById('interviewer-name');
+            select.innerHTML = '';
+            interviewers.forEach(name => {
+                select.innerHTML += `<option value="${name}">${name}</option>`;
+            });
+            select.innerHTML += `<option value="add_new" style="color:#03a9f4; font-weight:bold;">[ + Add Interviewer ]</option>`;
+        }
+
+        function handleInterviewerChange() {
+            const select = document.getElementById('interviewer-name');
+            if(select.value === 'add_new') {
+                const pass = prompt("SECURE PROTOCOL: Enter Admin Passcode to add personnel:");
+                if(pass === "872004") {
+                    const newName = prompt("Access Granted. Enter New Interviewer Name:");
+                    if(newName && newName.trim() !== "") {
+                        interviewers.push(newName.trim());
+                        localStorage.setItem('fh_interviewers_v3', JSON.stringify(interviewers));
+                        renderInterviewers();
+                        select.value = newName.trim();
+                    } else { select.value = "Amir Issa"; }
+                } else {
+                    alert("ACCESS DENIED: Incorrect Passcode.");
+                    select.value = "Amir Issa";
+                }
+            }
+        }
+
+        // 🌍 Cultural Affinity Data & Feeder logic integrated
+        const defaultCultureDict = {
+            UK: [
+                { term: "Gutted", meaning: "Devastated / Very sad" },
+                { term: "Sorted", meaning: "Resolved / Taken care of" },
+                { term: "Cheeky", meaning: "Playfully impudent / Mischievous" },
+                { term: "Quid", meaning: "Slang for One British Pound (£1)" }
+            ],
+            US: [
+                { term: "Rain check", meaning: "Postpone a plan for another time" },
+                { term: "Touch base", meaning: "Briefly make contact / Catch up" },
+                { term: "Ballpark figure", meaning: "A rough estimate" },
+                { term: "Plead the fifth", meaning: "Refuse to answer a question" }
+            ],
+            AUS: [
+                { term: "No worries", meaning: "You're welcome / It's fine / Don't apologize" },
+                { term: "Defo", meaning: "Definitely" },
+                { term: "Arvo", meaning: "Afternoon" },
+                { term: "Chocka", meaning: "Full / Crowded" }
+            ]
+        };
+        let customCulture = JSON.parse(localStorage.getItem('fh_culture_v2')) || { UK:[], US:[], AUS:[] };
+
+        function renderCulture() {
+            const region = document.getElementById('culture-region').value;
+            document.getElementById('lbl-cult-region').innerText = region;
+            const display = document.getElementById('culture-display');
+            display.innerHTML = '';
+            
+            let combined = [...defaultCultureDict[region], ...customCulture[region]];
+            combined.forEach(item => {
+                display.innerHTML += `<div class="culture-badge"><strong>${item.term}:</strong> <span style="color:#fff; font-family:'Roboto';">${item.meaning}</span></div>`;
+            });
+        }
+
+        function addCultureTerm() {
+            const term = document.getElementById('new-cult-term').value.trim();
+            const meaning = document.getElementById('new-cult-mean').value.trim();
+            const region = document.getElementById('culture-region').value;
+            if(!term || !meaning) return alert("Fill both Term and Meaning!");
+            
+            customCulture[region].push({ term, meaning });
+            localStorage.setItem('fh_culture_v2', JSON.stringify(customCulture));
+            
+            document.getElementById('new-cult-term').value = ''; document.getElementById('new-cult-mean').value = '';
+            renderCulture();
+            alert("Slang injected into Vault!");
+        }
+
+        // 🧠 Data Banks
+        let defaultBanks = {
+            normal: {
+                icebreaker: ["If you could have dinner with anyone from history, who would it be?", "What's the most challenging situation you've handled recently?"],
+                english: ["Describe the process of making your favorite meal in detail.", "If you won the lottery tomorrow, how would you change your life?"],
+                logic: ["How many basketballs can fit in this room? Walk me calculation through your logic.", "You have 3 minutes to sell me this broken coffee mug."],
+                mock: ["I am a customer whose refund has been delayed for 2 months. Deal with me.", "Roleplay: I want to cancel my service because your competitor is cheaper."]
+            },
+            nightmare: {
+                icebreaker: ["Tell me about a time you actively lied to your manager to cover up a mistake.", "What is the absolute worst trait a coworker could say about you?"],
+                english: ["Convince me not to fire you right now using only professional corporate jargon.", "Describe your biggest failure in extreme detail without making excuses."],
+                logic: ["You just made a mistake that cost the company $10,000. What is your EXACT next step?", "Your team lead is stealing credit for your work. You can't prove it. How do you destroy them professionally?"],
+                mock: ["I am an investor pulling $1M because of your mistake. You have 30 seconds to save the deal.", "Roleplay: Tell a loyal customer of 10 years that we lost all their data permanently."]
+            }
+        };
+        
+        let banks = JSON.parse(localStorage.getItem('fh_dual_banks_v2')) || defaultBanks;
+        let records = [];
+        let offers = JSON.parse(localStorage.getItem('fh_vault_ultra_en')) || [];
+        let purgatory = JSON.parse(localStorage.getItem('fh_purgatory')) || [];
+        
+        // 🏆 Streak System
+        let todayStr = new Date().toDateString();
+        let streakData = JSON.parse(localStorage.getItem('fh_streak')) || { date: todayStr, count: 0 };
+        if(streakData.date !== todayStr) { streakData = { date: todayStr, count: 0 }; }
+        
+        let timerVal = 0, tInterval, prompterInterval;
+        let isNightmare = false, currentActiveMode = 'normal', currentActiveCat = 'NONE', radarChart;
+        const rebuttals = ["I want to speak to your manager RIGHT NOW!", "I'm posting this on Twitter and tagging your CEO!", "You are useless, give me someone who knows what they're doing.", "I'm going to sue this company for fraud!", "Cancel my account immediately, I'm done talking to you."];
+
+        window.onload = () => { 
+            renderInterviewers();
+            renderOffers(); renderPurgatory(); updateStreakUI(); initRadarChart(); renderCulture();
+        };
+
+        // --- Modals Logic ---
+        function openModal(id) { document.getElementById(id).classList.add('show'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+        // --- Dual Feeder Logic ---
+        function feedQuestion() {
+            const sys = document.getElementById('feed-system').value, cat = document.getElementById('feed-cat').value, qText = document.getElementById('feed-q').value.trim();
+            if(!qText) return alert("Injection failed: Payload is empty!");
+            banks[sys][cat].push(qText); localStorage.setItem('fh_dual_banks_v2', JSON.stringify(banks)); document.getElementById('feed-q').value = '';
+            const btn = event.target; const ogText = btn.innerHTML;
+            btn.innerHTML = "✅ INJECTION SUCCESSFUL"; btn.style.background = "#03a9f4"; btn.style.color = "#fff";
+            setTimeout(() => { btn.innerHTML = ogText; btn.style.background = "transparent"; btn.style.color = "#03a9f4"; }, 2000);
+        }
+
+        // --- Theme & Mode Toggles ---
+        function toggleTheme() { document.body.classList.toggle('light-mode'); updateRadarColors(); }
+
+        function toggleNightmare() {
+            isNightmare = !isNightmare; currentActiveMode = isNightmare ? 'nightmare' : 'normal'; document.body.classList.toggle('nightmare');
+            const logo = document.getElementById('logo'), btn = document.getElementById('doom-btn'), qBox = document.getElementById('current-question'), scare = document.getElementById('jumpscare'), catButtons = document.querySelectorAll('.cat-trigger');
+
+            if(isNightmare) {
+                scare.classList.add('active'); setTimeout(() => scare.classList.remove('active'), 1000);
+                logo.innerText = "☠️ INTERROGATION OS ☠️"; btn.innerText = "⚡ RESTORE STABILITY";
+                qBox.classList.add('shake-effect'); qBox.innerText = "WARNING: LETHAL QUESTIONS LOADED. SELECT CATEGORY.";
+                catButtons.forEach(b => { b.style.borderColor = "#ff0000"; b.style.color = "#ff0000"; });
+            } else {
+                logo.innerText = "FIREHIRE HUB ULTRA"; btn.innerText = "☠️ NIGHTMARE MODE";
+                qBox.classList.remove('shake-effect'); qBox.innerText = "SYSTEM STABILIZED. RESUME NORMAL OPS.";
+                clearInterval(tInterval); document.getElementById('timer').innerText = "00:00"; stopPrompter();
+                catButtons.forEach(b => { b.style.borderColor = "var(--fire-orange)"; b.style.color = "var(--fire-orange)"; });
+            }
+        }
+
+        // --- Interview Flow & Prompter ---
+        function loadQ(cat) {
+            currentActiveCat = cat.toUpperCase(); const list = banks[currentActiveMode][cat];
+            if(!list || list.length === 0) { document.getElementById('current-question').innerText = "DATA BANK EMPTY."; return; }
+            document.getElementById('current-question').innerText = list[Math.floor(Math.random() * list.length)];
+            startTimer();
+            if(cat === 'mock') startPrompter(); else stopPrompter();
+        }
+
+        function startPrompter() {
+            const box = document.getElementById('rebuttal-prompter'), text = document.getElementById('prompter-text');
+            box.style.display = 'block'; text.innerText = rebuttals[Math.floor(Math.random() * rebuttals.length)];
+            clearInterval(prompterInterval); prompterInterval = setInterval(() => { text.innerText = rebuttals[Math.floor(Math.random() * rebuttals.length)]; }, 5000);
+        }
+        function stopPrompter() { document.getElementById('rebuttal-prompter').style.display = 'none'; clearInterval(prompterInterval); }
+        function startTimer() { clearInterval(tInterval); timerVal = 0; tInterval = setInterval(() => { timerVal++; let m = Math.floor(timerVal/60).toString().padStart(2,'0'); let s = (timerVal%60).toString().padStart(2,'0'); document.getElementById('timer').innerText = `${m}:${s}`; }, 1000); }
+
+        // --- Saving & Stats ---
+        function saveEntry() {
+            if(currentActiveCat === 'NONE') return alert("Select a question first!");
+            const scoreVal = parseInt(document.getElementById('q-score').value);
+            const entry = { cat: (isNightmare ? "☠️ " : "") + currentActiveCat, rawCat: currentActiveCat, q: document.getElementById('current-question').innerText, score: scoreVal, notes: document.getElementById('q-notes').value || "No notes." };
+            records.push(entry);
+            const row = `<tr><td><strong style="color:var(--text-highlight);">${entry.cat}</strong></td><td>${entry.q}</td><td class="td-score">${entry.score}/5</td><td>${entry.notes}</td></tr>`;
+            document.getElementById('log-body').innerHTML += row; updateAvg(); document.getElementById('q-notes').value = "";
+        }
+
+        function updateAvg() {
+            if(records.length === 0) return;
+            const sum = records.reduce((a, b) => a + b.score, 0); const avg = (sum / records.length).toFixed(1);
+            document.getElementById('final-avg').innerText = avg; updateRadarData();
+        }
+
+        // --- 🕸️ Skill Radar Chart ---
+        function initRadarChart() {
+            const ctx = document.getElementById('skillRadar').getContext('2d'); Chart.defaults.color = '#fff'; Chart.defaults.font.family = 'Oswald';
+            radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: { labels: ['ENGLISH', 'LOGIC', 'MOCK', 'ICEBREAKER'], datasets: [{ label: 'Skills', data: [0,0,0,0], backgroundColor: 'rgba(255, 87, 34, 0.4)', borderColor: '#ff5722', pointBackgroundColor: '#ffeb3b', pointBorderColor: '#fff', borderWidth: 2 }] },
+                options: { scales: { r: { min: 0, max: 5, ticks: { display: false }, grid: { color: 'rgba(255, 255, 255, 0.2)' }, pointLabels: { color: '#ffeb3b', font: { size: 12 } } } }, plugins: { legend: { display: false } }, maintainAspectRatio: false }
+            });
+        }
+        function updateRadarData() {
+            let s = { ENGLISH: [], LOGIC: [], MOCK: [], ICEBREAKER: [] }; records.forEach(r => { if(s[r.rawCat]) s[r.rawCat].push(r.score); });
+            radarChart.data.datasets[0].data = [
+                s.ENGLISH.length ? s.ENGLISH.reduce((a,b)=>a+b)/s.ENGLISH.length : 0, s.LOGIC.length ? s.LOGIC.reduce((a,b)=>a+b)/s.LOGIC.length : 0,
+                s.MOCK.length ? s.MOCK.reduce((a,b)=>a+b)/s.MOCK.length : 0, s.ICEBREAKER.length ? s.ICEBREAKER.reduce((a,b)=>a+b)/s.ICEBREAKER.length : 0
+            ]; radarChart.update();
+        }
+        function updateRadarColors() {
+            const isLight = document.body.classList.contains('light-mode');
+            radarChart.options.scales.r.grid.color = isLight ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)';
+            radarChart.options.scales.r.pointLabels.color = isLight ? '#8b0000' : '#ffeb3b'; radarChart.update();
+        }
+
+        // --- 🌟 GOD MODE ---
+        function activateGodMode() {
+            if(records.length === 0) return alert("Evaluate candidate first!");
+            document.body.classList.add('god-mode'); document.getElementById('final-avg').innerText = "VIP";
+            const cName = document.getElementById('cand-name').value || 'This candidate', role = document.getElementById('cand-role').value || 'the open position';
+            
+            // Calc EQ for VIP Email
+            const conf = document.getElementById('eq-conf').value; const emp = document.getElementById('eq-emp').value; const prof = document.getElementById('eq-prof').value;
+            const avgEq = Math.round((parseInt(conf) + parseInt(emp) + parseInt(prof)) / 3);
+
+            let vipEmail = `🌟 VIP RECOMMENDATION 🌟\n\nTo: HR/Operations\nFrom: ${document.getElementById('interviewer-name').value}\n\nI highly recommend fast-tracking **${cName}** for ${role}. They demonstrated exceptional skills during the assessment.\n\nEmotional Intelligence (EQ) Snapshot:\n- Confidence: ${conf}%\n- Empathy: ${emp}%\n- Professionalism: ${prof}%\n- Overall EQ Score: ${avgEq}%\n\nFireHire Hub OS.`;
+            navigator.clipboard.writeText(vipEmail); alert("🌟 GOD MODE ACTIVATED 🌟\n\nVIP Recommendation Email (with EQ stats) copied to clipboard!");
+        }
+
+        // --- ⏳ Purgatory Vault ---
+        function sendToPurgatory() {
+            const cName = document.getElementById('cand-name').value; if(!cName || records.length === 0) return alert("Need name and evaluation to hold.");
+            purgatory.push({ name: cName, role: document.getElementById('cand-role').value, score: document.getElementById('final-avg').innerText, date: new Date().toLocaleDateString() });
+            localStorage.setItem('fh_purgatory', JSON.stringify(purgatory)); renderPurgatory(); alert(`${cName} sent to Purgatory. System resetting.`); hardReset();
+        }
+        function renderPurgatory() {
+            const l = document.getElementById('purgatory-list'); l.innerHTML = '';
+            purgatory.forEach((p, i) => { l.innerHTML += `<div style="background:rgba(255,152,0,0.1); border-left:3px solid #ff9800; padding:10px; margin-bottom:8px; border-radius:8px;"><strong style="color:#ff9800; font-family:'Oswald';">${p.name}</strong> - ${p.score} <span style="color:#888; font-size:12px;">(${p.role} | ${p.date})</span><span onclick="delPurgatory(${i})" style="float:right; color:#f44336; cursor:pointer;">✕</span></div>`; });
+        }
+        function delPurgatory(i) { purgatory.splice(i, 1); localStorage.setItem('fh_purgatory', JSON.stringify(purgatory)); renderPurgatory(); }
+
+        // --- Streak & General ---
+        function updateStreakUI() {
+            const b = document.getElementById('streak-display');
+            if(streakData.count >= 5) { b.innerHTML = `🔥 ON FIRE! STREAK: ${streakData.count}`; b.style.boxShadow = "0 0 20px #ffeb3b"; b.style.background = "linear-gradient(90deg, #ff5722, #ffeb3b)"; b.style.color = "#000"; }
+            else { b.innerHTML = `🔥 STREAK: ${streakData.count}`; }
+        }
+        function resetSystem() { if(confirm("Purge data for new candidate?")) { if(records.length > 0) { streakData.count++; localStorage.setItem('fh_streak', JSON.stringify(streakData)); updateStreakUI(); } hardReset(); } }
+        function hardReset() {
+            records = []; document.getElementById('log-body').innerHTML = ''; document.getElementById('cand-name').value = ''; document.getElementById('final-avg').innerText = '0.0'; document.getElementById('current-question').innerText = 'SYSTEM PURGED. READY.'; clearInterval(tInterval); document.getElementById('timer').innerText = "00:00"; stopPrompter(); radarChart.data.datasets[0].data = [0,0,0,0]; radarChart.update(); document.body.classList.remove('god-mode');
+            // Reset EQ Sliders
+            document.getElementById('eq-conf').value=50; document.getElementById('v-conf').innerText="50";
+            document.getElementById('eq-emp').value=50; document.getElementById('v-emp').innerText="50";
+            document.getElementById('eq-prof').value=50; document.getElementById('v-prof').innerText="50";
+        }
+        
+        function copyFullReport() {
+            if(records.length === 0) return alert("No data.");
+            const conf = document.getElementById('eq-conf').value, emp = document.getElementById('eq-emp').value, prof = document.getElementById('eq-prof').value;
+            const avgEq = Math.round((parseInt(conf) + parseInt(emp) + parseInt(prof)) / 3);
+            let report = `🔥 FIREHIRE ELITE REPORT 🔥\nInterviewer: ${document.getElementById('interviewer-name').value}\nCandidate: ${document.getElementById('cand-name').value || 'Unknown'}\nFinal Task Score: ${document.getElementById('final-avg').innerText} / 5.0\nEQ Snapshot: Conf(${conf}%) Emp(${emp}%) Prof(${prof}%) -> Avg EQ: ${avgEq}%\n--------------------------------\n`;
+            records.forEach((r, i) => report += `${i+1}. [${r.cat}] Score: ${r.score}/5\nQ: ${r.q}\nNotes: ${r.notes}\n\n`);
+            navigator.clipboard.writeText(report).then(() => alert("Report Copied!"));
+        }
+
+        function addOffer() { const n = document.getElementById('off-name').value, b = document.getElementById('off-body').value; if(!n || !b) return; offers.push({name:n, body:b}); localStorage.setItem('fh_vault_ultra_en', JSON.stringify(offers)); document.getElementById('off-name').value=''; document.getElementById('off-body').value=''; renderOffers(); }
+        
+        function renderOffers() { 
+            const l = document.getElementById('offer-list'); 
+            l.innerHTML = ''; 
+            offers.forEach((o, i) => l.innerHTML += `<div class="offer-item" style="background:var(--input-bg); padding:10px; border-radius:8px; margin-bottom:8px; cursor:pointer; border-left:3px solid var(--fire-orange);" onclick="viewOffer(${i})"><strong style="font-family:'Oswald'; color:var(--text-main);">${o.name}</strong><span onclick="deleteOff(${i}, event)" style="float:right; color:#f44336;">✕</span></div>`); 
+        }
+        
+        // تعديل وظيفة الفتح عشان تشغل الـ Modal الجديد
+        function viewOffer(i) { 
+            openModal('modal-offer-detail'); 
+            document.getElementById('det-title').innerText = offers[i].name; 
+            document.getElementById('det-body').innerText = offers[i].body; 
+        }
+        
+        function deleteOff(i, e) { 
+            e.stopPropagation(); 
+            offers.splice(i,1); 
+            localStorage.setItem('fh_vault_ultra_en', JSON.stringify(offers)); 
+            renderOffers(); 
+            closeModal('modal-offer-detail'); 
+        }
+    </script>
+</body>
+</html>
